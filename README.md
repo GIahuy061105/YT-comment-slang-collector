@@ -47,3 +47,7 @@ python collect_youtube_slang_v2.py --max-videos 250 --max-comment-pages 5
 - `--resume` đọc checkpoint trong `output/` với cùng thiết lập tìm kiếm và giới hạn. Collector tiếp tục từ truy vấn và lát cắt chưa hoàn tất, tải lại video chưa hoàn tất và ghi checkpoint trước khi làm giàu metadata. Checkpoint cũ giữ lại các dòng đã có và thu thập lại các video được tìm thấy. Dùng một tiến trình cho mỗi thư mục `output/`.
 - Kết quả, checkpoint và log lưu cục bộ trong `output/`. Khi dùng Excel, mở XLSX hoặc nhập CSV với các cột văn bản được đặt kiểu Text để tránh diễn giải tiền tố thành công thức. CSV và JSONL giữ nguyên văn bản nguồn.
 - Dataset có thể chứa định danh tác giả và văn bản nguyên gốc. Khi được phép bàn giao, dùng kênh riêng có giới hạn người nhận và gửi kèm SHA-256 để đối chiếu. Repository dùng dữ liệu giả lập cho kiểm thử.
+
+### Nghiệm thu NV18b V2
+
+Lần chạy ngày 15/12/2026 với `--max-videos 5 --max-comment-pages 2` thu được 1.264 bình luận duy nhất trước bộ lọc và xuất 500 bình luận khớp từ điển (39,56%). CSV, JSONL và sheet `comments` của lần chạy có 53 trường. Kết quả này và số liệu của dataset chính 19.443 bình luận được trình bày riêng trong [báo cáo nghiệm thu](NV18-V2-FINAL-REPORT.md).
