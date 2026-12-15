@@ -17,8 +17,6 @@ python test_abbreviations.py
 
 ## Phần 2 — Collector YouTube NV18 V2
 
-Nguyễn Phạm Gia Huy xây dựng từ điển, bộ phân tích và ví dụ kiểm thử ở Phần 1. Collector dùng trực tiếp bộ phân tích này.
-
 `collect_youtube_slang_v2.py` dùng YouTube Data API v3 để tìm video, lấy bình luận cấp đầu và phản hồi, rồi gọi `analyze_abbreviations()` trên nội dung gốc. CSV, JSONL và sheet `comments` có 53 trường về bình luận, tác giả, từ viết tắt, video, kênh và truy vấn. Workbook còn có `abbreviation_stats` (số bình luận theo từ), `yearly_summary` (theo năm bình luận) và `collection_notes`.
 
 Collector có 24 truy vấn về game, Gen Z, vlog, nhạc và các chủ đề Việt Nam. Nó tìm theo năm đăng video và lọc riêng giờ đăng bình luận. Kỳ cố định bắt đầu lúc 00:00 ngày 15/12/2021 và kết thúc trước 00:00 ngày 16/12/2026, giờ Việt Nam. `--max-pages-per-slice` và `--max-comment-pages` giới hạn số trang. `--max-videos` có thể kết thúc tìm kiếm trước khi đi hết truy vấn. Mẫu thu được phụ thuộc thứ tự truy vấn, tiêu chí xếp hạng và giới hạn trang. Bộ lọc từ điển có thể khớp từ đa nghĩa hoặc chuỗi bên trong URL và tên tài khoản. Độ phủ tiếng Việt và độ chính xác ngữ cảnh cần được đánh giá riêng.
@@ -50,4 +48,5 @@ python collect_youtube_slang_v2.py --max-videos 250 --max-comment-pages 5
 
 ### Nghiệm thu NV18b V2
 
-Lần chạy ngày 15/12/2026 với `--max-videos 5 --max-comment-pages 2` thu được 1.264 bình luận duy nhất trước bộ lọc và xuất 500 bình luận khớp từ điển (39,56%). CSV, JSONL và sheet `comments` của lần chạy có 53 trường. Kết quả này và số liệu của dataset chính 19.443 bình luận được trình bày riêng trong [báo cáo nghiệm thu](NV18-V2-FINAL-REPORT.md).
+Lần chạy ngày 15/12/2026 với `--max-videos 5 --max-comment-pages 2` thu được 1.264 bình luận duy nhất trước bộ lọc và xuất 500 bình luận khớp từ điển (39,56%). CSV, JSONL và sheet `comments` của lần chạy có 53 trường. Kết quả này và số liệu của dataset chính 19.443 bình luận được trình bày riêng trong [báo cáo nghiệm thu](NV18-V2-FINAL-REPORT.md)
+
