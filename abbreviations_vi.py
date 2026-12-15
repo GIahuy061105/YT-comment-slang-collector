@@ -197,7 +197,9 @@ def analyze_abbreviations(text: str, strict_unambiguous: bool = False) -> dict:
     Trả về dict chứa danh sách từ, số lượng, nhóm phân loại, nghĩa và bản chuẩn hóa.
     """
     regex = ABBR_RE_STRICT if strict_unambiguous else ABBR_RE_ALL
-    matches = [m.group(0).lower() for m in regex.finditer(text or "")]
+    # IGNORECASE can match Unicode variants that lower() does not map to a dictionary key.
+    candidates = (match.group(0).lower() for match in regex.finditer(text or ""))
+    matches = [term for term in candidates if term in ABBR_MAP]
     if not matches:
         return {}
 
